@@ -6,7 +6,9 @@ Diseño y desarrollo: bycarlo.
 
 ## Estado actual
 
-Prototipo funcional en un solo `index.html` (HTML + CSS + JS sin framework), con GSAP 3.12.5 y ScrollTrigger en `js/` e imágenes en `img/` e `img/d/`.
+Prototipo funcional en un solo `index.html` (HTML + CSS + JS sin framework), con GSAP 3.12.5 y ScrollTrigger en `js/`.
+
+Imágenes optimizadas en `img/w/` (WebP; `-s` = versión pequeña, srcset en el HTML). Las piezas `p-*` ya tienen fondo transparente real (script `tools/cutout.py`, relleno desde los bordes) y no usan multiply. Los JPG de `img/` e `img/d/` son las fuentes; no se sirven.
 
 ### Estructura de la web
 - **Intro**: frase escrita letra a letra en Yuji Syuku, con una pausa a mitad de la frase (marcada con `|` en `PHRASES`). El cursor se queda solo, golpe de cine (fondo negro con el logo blanco a todo el ancho y después fondo blanco con el logo negro), y el logo se encoge hasta el centro de la pantalla en tono madera claro (`--logo-soft: #e4ded3`).
@@ -28,9 +30,8 @@ Prototipo funcional en un solo `index.html` (HTML + CSS + JS sin framework), con
 
 ## Plan para producción
 1. **Imágenes**
-   - Recortes de piezas (`img/p-*.jpg`, JPG con fondo blanco fundido con `mix-blend-mode: multiply`): pasarlos a WebP/AVIF con **fondo transparente real** y quitar el multiply. Es la causa principal de los tirones al arrastrar, porque se mueven 63 imágenes a la vez.
-   - Rehacer recortes con restos del dosier: **Peces 1** (`p-peces`) lleva una flecha dibujada con el rótulo «ZOMBI». Revisar todos, por ejemplo `p-ballena`.
-   - Varios tamaños por imagen (srcset) y carga diferida.
+   - Hecho: WebP con fondo transparente, sin multiply, dos tamaños con srcset, y «Peces 1» recortado sin la mano dibujada del dosier.
+   - Las fuentes JPG pueden quedarse fuera del despliegue.
    - Detalles con poca resolución, pendientes de originales de Ruth: embarcaciones (486 px), ballenas (270 px de alto), caballas (350 px de alto).
    - Originales del material: carpeta `Descargas/Dosier` de la usuaria.
 2. **Animación con GSAP** (todo gratis desde 3.13, plugins incluidos): actualizar a la última versión por npm.
