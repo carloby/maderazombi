@@ -147,7 +147,7 @@ figcaption{margin-top:8px;font:12px/1.2 'DM Mono',monospace}
 
 <style>
 #ficha{position:fixed;inset:0;z-index:40;display:grid;grid-template-columns:1fr 1fr;background:var(--bg)}
-#ficha .info{position:relative;display:grid;grid-template-columns:clamp(40px,5vw,70px) minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:clamp(16px,3vw,40px);padding:22px var(--m) 28px;overflow:auto}
+#ficha .info{position:relative;display:grid;grid-template-columns:clamp(40px,5vw,70px) minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;column-gap:clamp(16px,3vw,40px);padding:22px var(--m) 0;overflow:auto}
 #ficha .num,#ficha .head{font:12px/1.5 'DM Mono',monospace}
 #ficha .head b{font-weight:400;display:block}
 #ficha .desc{grid-column:2/4;margin-top:clamp(40px,8vh,90px);max-width:44ch}
@@ -160,8 +160,14 @@ figcaption{margin-top:8px;font:12px/1.2 'DM Mono',monospace}
 #ficha .det img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #ficha .det.wide img{position:static;width:auto;height:auto;max-width:92%;max-height:80%;object-fit:contain}
 #ficha .close{position:absolute;top:14px;right:var(--m);padding:10px 12px;min-height:44px;background:var(--bg);font:12px 'DM Mono',monospace}
-#ficha .nav{position:absolute;bottom:14px;right:var(--m);display:flex;gap:6px}
-#ficha .nav button{padding:10px 12px;min-height:44px;background:var(--bg);font:12px 'DM Mono',monospace}
+/* Paso entre piezas: anterior · contador · siguiente */
+#ficha .fnav{grid-column:1/4;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:28px;border-top:1px solid var(--line,#e6e2da);font:12px/1.2 'DM Mono',monospace;background:var(--bg);position:sticky;bottom:0}
+#ficha .fnav button{min-height:56px;text-align:left;font:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ficha .fnav button:last-child{text-align:right}
+#ficha .fnav button span{color:var(--grey);margin:0 .6em;transition:margin .3s cubic-bezier(.22,1,.36,1)}
+#ficha .fnav button:hover span{margin:0 1.1em}
+#ficha .fnav .count{color:var(--grey);padding:0 16px}
+#ficha .fnav .count b{font-weight:400;color:var(--ink)}
 @media (max-width:760px){#ficha{grid-template-columns:1fr;grid-template-rows:55svh auto;overflow:auto}#ficha .det{grid-row:1}#ficha .info{grid-row:2;overflow:visible}#ficha .vert{display:none}}
 </style>
 <div id="ficha" role="dialog" aria-modal="true" aria-labelledby="f-name" hidden>
@@ -171,10 +177,10 @@ figcaption{margin-top:8px;font:12px/1.2 'DM Mono',monospace}
 <div class="desc" id="f-desc"></div>
 <img class="whole" id="f-whole" alt="">
 <span class="vert" id="f-vert" aria-hidden="true"></span>
+<nav class="fnav" aria-label="Otras piezas"><button type="button" id="f-prev"></button><span class="count" id="f-count"></span><button type="button" id="f-next"></button></nav>
 </div>
 <div class="det" id="f-det"><img id="f-img" alt="">
 <button class="close" type="button" id="f-close">Cerrar ( X )</button>
-<div class="nav"><button type="button" id="f-prev" aria-label="Pieza anterior">←</button><button type="button" id="f-next" aria-label="Pieza siguiente">→</button></div>
 </div>
 </div>
 
@@ -285,7 +291,10 @@ $('replay').addEventListener('click',()=>{location.hash='obra';play()});
 const f=$('ficha');let fi=0;
 function openPiece(i){
   fi=(i+PIEZAS.length)%PIEZAS.length;const p=PIEZAS[fi];
-  $('f-num').textContent=pad(fi);$('f-name').textContent=p.n;$('f-vert').textContent=p.n;
+  $('f-num').textContent=pad(fi);{const L=PIEZAS.length,a=PIEZAS[(fi-1+L)%L],z=PIEZAS[(fi+1)%L];
+  $('f-prev').innerHTML=`<span aria-hidden="true">←</span>${a.n}`;$('f-prev').setAttribute('aria-label','Pieza anterior: '+a.n);
+  $('f-next').innerHTML=`${z.n}<span aria-hidden="true">→</span>`;$('f-next').setAttribute('aria-label','Pieza siguiente: '+z.n);
+  $('f-count').innerHTML=`<b>${pad(fi)}</b> / ${pad(L-1)}`}$('f-name').textContent=p.n;$('f-vert').textContent=p.n;
   $('f-desc').innerHTML=`<p>${p.h}</p><p>${p.i}</p><dl class="mono"><dt>Madera</dt><dd>${p.mad}</dd><dt>Imagen</dt><dd>${p.foto}</dd></dl>`;
   $('f-whole').src='img/w/'+p.img+'.webp';$('f-whole').alt=p.alt;
   $('f-img').src='img/w/d/'+p.d+'.webp';$('f-img').alt='Detalle de '+p.n;
