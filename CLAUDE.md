@@ -1,0 +1,49 @@
+# Madera Zombi · web
+
+Web de **Madera Zombi**, el proyecto de la artista Ruth Beltrán Muñoz (Tui, 1983; vive y trabaja en Santiago de Compostela). Fotografías antiguas transferidas a mano sobre maderas que el mar devuelve. Primera serie: **Madeiras do Mar** (embarcaciones, industrias, oficios y vida marina de Galicia).
+
+Diseño y desarrollo: bycarlo.
+
+## Estado actual
+
+Prototipo funcional en un solo `index.html` (HTML + CSS + JS sin framework), con GSAP 3.12.5 y ScrollTrigger en `js/` e imágenes en `img/` e `img/d/`.
+
+### Estructura de la web
+- **Intro**: frase escrita letra a letra en Yuji Syuku, con una pausa a mitad de la frase (marcada con `|` en `PHRASES`). El cursor se queda solo, golpe de cine (fondo negro con el logo blanco a todo el ancho y después fondo blanco con el logo negro), y el logo se encoge hasta el centro de la pantalla en tono madera claro (`--logo-soft: #e4ded3`).
+  - Frases elegidas por la usuaria (1, 2 y 4), por defecto la última: «Dos pasados, | una sola historia.» / «Dos historias del pasado | que se encuentran en una misma pieza.» / «Dos vidas que no se conocían | y ahora cuentan la misma historia.»
+  - Los controles «Frase 1 2 4 / Saltar intro / Ver de nuevo» son de prueba y se quitan en producción.
+- **Obra (home)**: lienzo infinito de arrastre total (ratón, dedo y rueda; también en móvil). Las 7 piezas se repiten en mosaico en todas direcciones y tienen inercia. El logo queda fijo en el centro por debajo de las piezas. Las piezas entran escalonadas como parte de la intro. El nombre de cada pieza se ve siempre, sin hover.
+- **Ficha de pieza**: vista partida. A la izquierda número, nombre, «Madeiras do Mar», «Info ( ↑ )», descripción y pieza entera. A la derecha la foto de detalle. «Cerrar ( X )», ← → y la tecla Esc.
+- **Sobre el proyecto**: texto central fijo (sticky) con fotos a los lados, exposiciones sueltas con parallax y bloque «La artista». Animaciones con GSAP: líneas que suben y fotos que se destapan con clip-path.
+- **Menú**: solo «Obra —— Sobre el proyecto» arriba a la derecha. En «Sobre el proyecto» aparece el logo pequeño centrado. **Sin el nombre de Ruth en el menú.**
+
+## Reglas (de la usuaria, obligatorias)
+- **Nunca inventar datos, textos, nombres ni imágenes.** Lo que falte va como marcador, por ejemplo «[ Texto de la pieza, pendiente de Ruth ]», y se le pide a la usuaria.
+- **Nada de cursivas** en el diseño.
+- Tipografías: **Yuji Syuku** para los párrafos y la intro (pequeña, unos 13 px), **DM Mono** para etiquetas y menú (unos 12 px).
+- CSS ordenado: lo nuevo va en su sección, nunca pegado al final.
+- Al proponer cambios, dar solo lo que hay que añadir o cambiar, sin reescribir lo demás.
+- Textos poéticos y escuetos.
+- Los nombres de las piezas («Sardinas 1», etc.) son provisionales hasta que Ruth los confirme.
+
+## Plan para producción
+1. **Imágenes**
+   - Recortes de piezas (`img/p-*.jpg`, JPG con fondo blanco fundido con `mix-blend-mode: multiply`): pasarlos a WebP/AVIF con **fondo transparente real** y quitar el multiply. Es la causa principal de los tirones al arrastrar, porque se mueven 63 imágenes a la vez.
+   - Rehacer recortes con restos del dosier: **Peces 1** (`p-peces`) lleva una flecha dibujada con el rótulo «ZOMBI». Revisar todos, por ejemplo `p-ballena`.
+   - Varios tamaños por imagen (srcset) y carga diferida.
+   - Detalles con poca resolución, pendientes de originales de Ruth: embarcaciones (486 px), ballenas (270 px de alto), caballas (350 px de alto).
+   - Originales del material: carpeta `Descargas/Dosier` de la usuaria.
+2. **Animación con GSAP** (todo gratis desde 3.13, plugins incluidos): actualizar a la última versión por npm.
+   - Draggable + InertiaPlugin para el lienzo infinito (sustituye al arrastre hecho a mano).
+   - SplitText para la escritura de la intro y las líneas de «Sobre el proyecto».
+   - ScrollTrigger para «Sobre el proyecto».
+   - Respetar `prefers-reduced-motion`.
+3. **Estructura**: separar CSS y JS del HTML. Las piezas, en un archivo de datos (por ejemplo `piezas.json`) para que añadir una pieza sea añadir una entrada. Valorar Astro o Vite solo si la usuaria lo quiere; **no usar Tailwind**.
+4. **Despliegue**: repositorio en GitHub y despliegue en Netlify. Dominio pendiente de decidir.
+
+## Pendiente de Ruth
+- Descripciones de cada pieza.
+- Nombres definitivos de las piezas, y más piezas si las hay.
+- Fotos de detalle en alta resolución.
+- Logo original en vector. El actual es un trazado del PNG del dosier.
+- Dominio.
