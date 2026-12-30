@@ -148,9 +148,8 @@ figcaption{margin-top:8px;font:12px/1.2 'DM Mono',monospace}
 <style>
 #ficha{position:fixed;inset:0;z-index:40;display:grid;grid-template-columns:1fr 1fr;background:var(--bg)}
 #ficha .info{position:relative;display:grid;grid-template-columns:clamp(40px,5vw,70px) minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:clamp(16px,3vw,40px);padding:22px var(--m) 28px;overflow:auto}
-#ficha .num,#ficha .head,#ficha .tog{font:12px/1.5 'DM Mono',monospace}
+#ficha .num,#ficha .head{font:12px/1.5 'DM Mono',monospace}
 #ficha .head b{font-weight:400;display:block}
-#ficha .tog{justify-self:start;padding:0 0 10px;min-height:44px;align-self:start}
 #ficha .desc{grid-column:2/4;margin-top:clamp(40px,8vh,90px);max-width:44ch}
 #ficha .desc p{margin:0 0 1em}
 #ficha .desc dl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:2em 0 0;color:var(--grey)}
@@ -163,14 +162,12 @@ figcaption{margin-top:8px;font:12px/1.2 'DM Mono',monospace}
 #ficha .close{position:absolute;top:14px;right:var(--m);padding:10px 12px;min-height:44px;background:var(--bg);font:12px 'DM Mono',monospace}
 #ficha .nav{position:absolute;bottom:14px;right:var(--m);display:flex;gap:6px}
 #ficha .nav button{padding:10px 12px;min-height:44px;background:var(--bg);font:12px 'DM Mono',monospace}
-#ficha.collapsed .desc,#ficha.collapsed .whole{display:none}
 @media (max-width:760px){#ficha{grid-template-columns:1fr;grid-template-rows:55svh auto;overflow:auto}#ficha .det{grid-row:1}#ficha .info{grid-row:2;overflow:visible}#ficha .vert{display:none}}
 </style>
 <div id="ficha" role="dialog" aria-modal="true" aria-labelledby="f-name" hidden>
 <div class="info">
 <span class="num" id="f-num"></span>
 <div class="head"><b id="f-name"></b><span class="grey">Madeiras do Mar</span></div>
-<button class="tog" type="button" id="f-tog" aria-expanded="true">Info ( ↑ )</button>
 <div class="desc" id="f-desc"></div>
 <img class="whole" id="f-whole" alt="">
 <span class="vert" id="f-vert" aria-hidden="true"></span>
@@ -299,7 +296,6 @@ const closePiece=()=>{location.hash='obra'};
 $('f-close').addEventListener('click',closePiece);
 $('f-prev').addEventListener('click',()=>location.hash='pieza-'+PIEZAS[(fi-1+PIEZAS.length)%PIEZAS.length].s);
 $('f-next').addEventListener('click',()=>location.hash='pieza-'+PIEZAS[(fi+1)%PIEZAS.length].s);
-$('f-tog').addEventListener('click',()=>{const c=f.classList.toggle('collapsed');$('f-tog').textContent=c?'Info ( ↓ )':'Info ( ↑ )';$('f-tog').setAttribute('aria-expanded',!c)});
 addEventListener('keydown',e=>{if(f.hidden)return;if(e.key==='Escape')closePiece();if(e.key==='ArrowRight')$('f-next').click();if(e.key==='ArrowLeft')$('f-prev').click()});
 
 
