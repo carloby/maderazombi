@@ -12,7 +12,7 @@ Imágenes optimizadas en `img/w/` (WebP; `-s` = versión pequeña, srcset en el 
 
 ### Estructura de la web
 - **Intro**: frase escrita letra a letra en Yuji Syuku, con una pausa a mitad de la frase (marcada con `|` en `PHRASES`). El cursor se queda solo, golpe de cine (fondo negro con el logo blanco a todo el ancho y después fondo blanco con el logo negro), y el logo se encoge hasta el centro de la pantalla en tono madera claro (`--logo-soft: #e4ded3`).
-  - Frases elegidas por la usuaria (1, 2 y 4), por defecto la última: «Dos pasados, | una sola historia.» / «Dos historias del pasado | que se encuentran en una misma pieza.» / «Dos vidas que no se conocían | y ahora cuentan la misma historia.»
+  - Frases en prueba (botones 1, 2, 4 y 5); por defecto la 5, «Dos pasados | que ahora cuentan la misma historia.». Las otras: «Dos pasados, | una sola historia.» / «Dos historias del pasado | que se encuentran en una misma pieza.» / «Dos vidas que no se conocían | y ahora cuentan la misma historia.»
   - Los controles «Frase 1 2 4 / Saltar intro / Ver de nuevo» son de prueba y se quitan en producción.
 - **Obra (home)**: lienzo infinito de arrastre total (ratón, dedo y rueda; también en móvil). Las 7 piezas se repiten en mosaico en todas direcciones y tienen inercia. El logo queda fijo en el centro por debajo de las piezas. Las piezas entran escalonadas como parte de la intro. El nombre de cada pieza se ve siempre, sin hover.
 - **Ficha de pieza**: vista partida. A la izquierda número, nombre, «Madeiras do Mar», «Info ( ↑ )», descripción y pieza entera. A la derecha la foto de detalle. «Cerrar ( X )», ← → y la tecla Esc.
@@ -41,6 +41,9 @@ Imágenes optimizadas en `img/w/` (WebP; `-s` = versión pequeña, srcset en el 
    - Respetar `prefers-reduced-motion`.
 3. **Estructura**: separar CSS y JS del HTML. Las piezas, en un archivo de datos (por ejemplo `piezas.json`) para que añadir una pieza sea añadir una entrada. Valorar Astro o Vite solo si la usuaria lo quiere; **no usar Tailwind**.
 4. **Despliegue**: repositorio en GitHub y despliegue en Netlify. Dominio pendiente de decidir.
+
+## Textos provisionales
+Las historias de cada pieza en `PIEZAS` (campos `h`, `i`, `mad`, `foto`) son **inventadas a petición de la usuaria** como texto de prueba para ver el diseño. No son datos reales: hay que sustituirlas por las de Ruth antes de producción.
 
 ## Pendiente de Ruth
 - Descripciones de cada pieza.
