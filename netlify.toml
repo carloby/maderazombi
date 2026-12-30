@@ -1,0 +1,10 @@
+# Solo se publica lo que la web usa: index.html, js/ e img/w/ (WebP).
+# Las fuentes JPG, tools/ y CLAUDE.md se quedan fuera del despliegue.
+[build]
+  command = "rm -rf dist && mkdir -p dist/img && cp index.html dist/ && cp -r js dist/ && cp -r img/w dist/img/"
+  publish = "dist"
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
