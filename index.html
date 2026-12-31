@@ -83,8 +83,11 @@ body.ready #ctl{position:absolute;justify-content:flex-end}
 @media (max-width:700px){#bglogo{width:36vw}}
 body.ready #bglogo{opacity:1}
 .cell{position:absolute;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:1}
-.cell img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none;transition:transform .35s cubic-bezier(.16,1,.3,1)}
-.cell:hover img{transform:scale(1.03)}
+.cell img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none;transition:scale .35s cubic-bezier(.16,1,.3,1)}
+.cell:hover img{scale:1.03}
+/* Morph del arrastre: cada pieza se queda un poco atrás y se inclina según la velocidad, con su propia profundidad (--d) */
+.cell img,.cell .nm{transform:translate3d(calc(var(--vx,0)*var(--d,1)*-.7px),calc(var(--vy,0)*var(--d,1)*-.7px),0) skew(calc(var(--vx,0)*var(--d,1)*-.1deg),calc(var(--vy,0)*var(--d,1)*-.06deg))}
+.cell .nm{display:block}
 .cell .nm{font:12px/1.2 'DM Mono',monospace;white-space:nowrap}
 .cell.pre{opacity:0;transform:translateY(60px)}
 .cell.enter{transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
@@ -211,6 +214,7 @@ const tile=(t)=>PIEZAS.map(p=>`<a class="cell pre" href="#pieza-${p.s}" data-s="
 const TILES=[];for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)TILES.push([i,j]);
 CV.innerHTML=TILES.map(([i,j])=>`<div class="tile" data-i="${i}" data-j="${j}" style="position:absolute">${tile(i||j)}</div>`).join('');
 const cells=[...CV.querySelectorAll('.cell')];
+const DEPTH=[.7,1.25,.9,1.4,.8,1.15,1];cells.forEach((c,i)=>c.style.setProperty('--d',DEPTH[i%7]));
 let CW,CH,ox=0,oy=0;
 function layout(){
   const vw=O.clientWidth||innerWidth,vh=O.clientHeight||innerHeight,small=vw<700;
@@ -221,7 +225,7 @@ function layout(){
     /* mismo peso visual por área, con tope en el lado largo */
     let W=S*k*Math.sqrt(ar),H=W/ar;const cap=S*1.9;if(W>cap){W=cap;H=W/ar}if(H>cap){H=cap;W=H*ar}
     W=Math.round(W);c.style.width=W+'px';c.style.left=Math.round(x*CW-W/2)+'px';c.style.top=Math.round(y*CH-H/2)+'px'});
-  ox=(vw-CW)/2;oy=(vh-CH)/2+60;paint();
+  ox=(vw-CW)/2;oy=(vh-CH)/2+60;cx=ox;cy=oy;paint();
 }
 const md=(v,m)=>((v%m)+m)%m;
 /* Modo playa (prueba): cada pieza una sola vez, el lienzo tiene bordes y rebota */
@@ -231,7 +235,16 @@ const PAD=()=>[Math.round(O.clientWidth*.06),Math.round(O.clientHeight*.12)];
 const lim=()=>{const [px,py]=PAD();return [Math.min(px,O.clientWidth-CW-px),Math.min(py,O.clientHeight-CH-py),px,py]};
 const rub=(v,min,max)=>v>max?max+(v-max)*.35:v<min?min+(v-min)*.35:v;
 const out=()=>{const [mx,my,px,py]=lim();return [ox>px||ox<mx,oy>py||oy<my]};
-function paint(){if(PLAYA){const [mx,my,px,py]=lim();CV.style.transform=`translate3d(${rub(ox,mx,px)}px,${rub(oy,my,py)}px,0)`}else CV.style.transform=`translate3d(${md(ox,CW)}px,${md(oy,CH)}px,0)`}
+/* Easing: el lienzo persigue a la posición objetivo (ox, oy) con suavizado; la velocidad resultante alimenta el morph */
+let cx=0,cy=0,loop=0,rvx=0,rvy=0;
+function render(){const ex=reduce.matches?1:.14,px0=cx,py0=cy;cx+=(ox-cx)*ex;cy+=(oy-cy)*ex;
+  const cl=v=>Math.max(-32,Math.min(32,v));rvx+=(cl(cx-px0)-rvx)*.25;rvy+=(cl(cy-py0)-rvy)*.25;
+  if(reduce.matches){rvx=rvy=0}
+  if(PLAYA){const [mx,my,px,py]=lim();CV.style.transform=`translate3d(${rub(cx,mx,px)}px,${rub(cy,my,py)}px,0)`}else CV.style.transform=`translate3d(${md(cx,CW)}px,${md(cy,CH)}px,0)`;
+  CV.style.setProperty('--vx',rvx.toFixed(2));CV.style.setProperty('--vy',rvy.toFixed(2));
+  if(Math.abs(ox-cx)>.1||Math.abs(oy-cy)>.1||Math.abs(rvx)>.02||Math.abs(rvy)>.02)loop=requestAnimationFrame(render);
+  else{cx=ox;cy=oy;rvx=rvy=0;CV.style.setProperty('--vx',0);CV.style.setProperty('--vy',0);loop=0}}
+function paint(){if(!loop)loop=requestAnimationFrame(render)}
 function settle(){if(!PLAYA)return;const [mx,my,px,py]=lim(),tx=Math.min(px,Math.max(mx,ox)),ty=Math.min(py,Math.max(my,oy));if(tx===ox&&ty===oy)return;
   const sx=ox,sy=oy,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/500),e=1-Math.pow(1-k,3);ox=sx+(tx-sx)*e;oy=sy+(ty-sy)*e;paint();if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
 const clampIn=()=>{if(!PLAYA)return;const [mx,my,px,py]=lim();ox=Math.min(px,Math.max(mx,ox));oy=Math.min(py,Math.max(my,oy))};
