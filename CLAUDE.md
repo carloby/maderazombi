@@ -16,7 +16,7 @@ Imágenes optimizadas en `img/w/` (WebP; `-s` = versión pequeña, srcset en el 
   - Los controles «Frase 1 2 4 / Saltar intro / Ver de nuevo» son de prueba y se quitan en producción.
 - **Obra (home)**: lienzo infinito (en prueba también el modo «playa»: cada pieza una sola vez, con bordes elásticos; se cambia con el botón «Lienzo» de los controles de prueba y se recuerda en localStorage) de arrastre total (ratón, dedo y rueda; también en móvil). Las 7 piezas se repiten en mosaico en todas direcciones y tienen inercia. El logo queda fijo en el centro por debajo de las piezas. Las piezas entran escalonadas como parte de la intro. El nombre de cada pieza se ve siempre, sin hover.
 - **Ficha de pieza**: vista partida, sin título vertical; «Cerrar» fijo arriba a la derecha. A la izquierda número, nombre, «Madeiras do Mar», descripción y pieza entera. A la derecha la foto de detalle. «Cerrar ( X )», ← → y la tecla Esc.
-- **Sobre el proyecto**: sin piezas sueltas (solo fotos en sala y de exposiciones). Texto central fijo (sticky) con fotos a los lados, exposiciones sueltas con parallax, bloque «La artista» y cierre «Ver la obra →». Animaciones con GSAP: líneas que suben y fotos que se destapan con clip-path.
+- **Sobre el proyecto**: sin piezas sueltas (solo fotos en sala y de exposiciones). Texto central que se desplaza con la página (sin sticky), con fotos a los lados, exposiciones sueltas con parallax, bloque «La artista» y cierre «Ver la obra →». Animaciones con GSAP: líneas que suben y fotos que se destapan con clip-path.
 - **Menú**: solo «Obra —— Sobre el proyecto» arriba a la derecha. En «Sobre el proyecto» aparece el logo pequeño centrado. **Sin el nombre de Ruth en el menú.**
 
 ## Reglas (de la usuaria, obligatorias)
